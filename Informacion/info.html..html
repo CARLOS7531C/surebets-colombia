@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SureBets Colombia — Arbitraje Deportivo Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #f0b429;
+    --green-dark: #d49a10;
+    --green-glow: rgba(240,180,41,0.15);
+    --black: #06101e;
+    --surface: #0c1a2e;
+    --surface-2: #112240;
+    --surface-3: #162b50;
+    --border: rgba(255,255,255,0.08);
+    --border-green: rgba(240,180,41,0.35);
+    --text: #e8eef6;
+    --muted: #7a90b0;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,16,30,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo .dot {
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  .nav-cta {
+    background: var(--green);
+    color: #06101e !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--green-dark); text-decoration: none !important; }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(240,180,41,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(31,193,107,0.1);
+    border: 1px solid var(--border-green);
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge .live-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    color: #fff;
+  }
+
+  .hero h1 .accent {
+    color: var(--green);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #06101e;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--green-dark); text-decoration: none; color: #06101e; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.1s;
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.25); text-decoration: none; color: var(--text); transform: translateY(-1px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    background: var(--surface);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  /* WHAT IS SUREBET */
+  .explainer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 700px) { .explainer-grid { grid-template-columns: 1fr; } }
+
+  .explainer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .explainer-card.featured {
+    border-color: var(--border-green);
+    background: rgba(31,193,107,0.04);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) { .explainer-card.featured { grid-column: span 1; grid-template-columns: 1fr; } }
+
+  .explainer-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .explainer-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .explainer-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .formula-box {
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    font-family: monospace;
+    font-size: 0.88rem;
+    color: var(--green);
+  }
+
+  .formula-box .comment {
+    color: var(--muted);
+    font-style: italic;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  /* CASAS DE APUESTAS */
+  .houses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .house-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .house-card:hover {
+    border-color: var(--border-green);
+    transform: translateY(-2px);
+  }
+
+  .house-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .house-tag {
+    display: inline-block;
+    background: rgba(31,193,107,0.12);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  .house-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* TERMINOLOGÍA */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .term-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .term-code {
+    font-family: monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green);
+    min-width: 60px;
+    padding-top: 2px;
+  }
+
+  .term-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* HORARIO */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .schedule-grid { grid-template-columns: 1fr; } }
+
+  .schedule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--green);
+  }
+
+  .schedule-day {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .schedule-time {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .schedule-range {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ESTRATEGIAS */
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tip-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .tip-num {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .tip-content h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .tip-content p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* APPS */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .apps-grid { grid-template-columns: 1fr; } }
+
+  .app-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .app-platform {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .app-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: var(--surface-3);
+  }
+
+  .app-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .app-card p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .app-link:hover { background: rgba(31,193,107,0.1); text-decoration: none; }
+
+  /* IMPORTANT ALERT */
+  .alert-box {
+    background: rgba(31,193,107,0.06);
+    border: 1px solid var(--border-green);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 2rem 0;
+  }
+
+  .alert-icon { font-size: 1.2rem; }
+
+  .alert-box p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .alert-box strong { color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    SureBets Colombia
+  </div>
+  <ul class="nav-links">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#casas">Casas</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#estrategias">Estrategias</a></li>
+    <li><a href="#apps" class="nav-cta">Calculadoras</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">
+      <div class="live-dot"></div>
+      Bot activo · Colombia
+    </div>
+    <h1>Gana sin importar<br>quién <span class="accent">gane</span> o pierda</h1>
+    <p>Arbitraje deportivo profesional: apuesta a todos los resultados de un evento y asegura ganancia neta con diferencias de cuotas entre casas.</p>
+    <div class="hero-actions">
+      <a href="#que-es" class="btn-primary">Empezar ahora</a>
+      <a href="#horario" class="btn-secondary">Ver horario del bot</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">4</span>
+    <span class="stat-label">Casas en Colombia</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">10h</span>
+    <span class="stat-label">Lunes – Viernes</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">7h</span>
+    <span class="stat-label">Fines de semana</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Matemático</span>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<section class="section" id="que-es">
+  <div class="section-label">Fundamentos</div>
+  <h2 class="section-title">¿Qué es una Surebet?</h2>
+  <p class="section-subtitle">La estrategia matemática que convierte las diferencias de cuotas en ganancia garantizada.</p>
+
+  <div class="explainer-grid">
+    <div class="explainer-card featured" style="grid-template-columns: 1fr; max-width: 680px; margin: 0 auto;">
+      <div>
+        <div class="explainer-icon">🧠</div>
+        <h3>¿Qué son las Surebets? (Apuestas Seguras)</h3>
+        <p style="margin-bottom:0.85rem;">Si eres nuevo, lo primero que debes entender es que aquí <strong style="color:#fff">no apostamos a la suerte — invertimos con matemáticas.</strong></p>
+        <p style="margin-bottom:0.85rem;">Una Surebet ocurre cuando distintas casas tienen cuotas diferentes para el mismo evento. Al repartir apuestas proporcionales a todos los resultados en casas distintas, <strong style="color:#fff">garantizamos un beneficio neto sin importar quién gane.</strong></p>
+        <p style="margin-bottom:0.85rem; font-size:0.9rem; color: var(--muted);">
+          <strong style="color:#fff">Casa 1</strong> cree que gana el equipo A y paga bien por eso.<br>
+          <strong style="color:#fff">Casa 2</strong> cree que gana el equipo B y paga bien por el otro lado.<br>
+          Nosotros aprovechamos esa diferencia de opinión entre casas.
+        </p>
+        <p style="font-size:0.88rem; color: var(--green); font-weight:600;">Es como comprar barato en un lado y vender caro en el otro al mismo tiempo. Pase lo que pase, ganas — en cuestión de minutos. 💸</p>
+      </div>
+
+    </div>
+
+    <div class="explainer-card">
+      <div class="explainer-icon">🔍</div>
+      <h3>¿Cómo funciona?</h3>
+      <p>El bot detecta automáticamente diferencias de cuotas entre casas de apuestas en tiempo real.</p>
+    </div>
+
+    <div class="explainer-card">
+      <div class="explainer-icon">🛡️</div>
+      <h3>¿Es legal?</h3>
+      <p>Sí. No estás haciendo nada ilegal — simplemente aprovechas diferencias de mercado entre casas, igual que hace el arbitraje en bolsa de valores. Las casas no prohíben ganar, sino patrones que los delaten.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASAS DE APUESTAS -->
+<section class="section" id="casas">
+  <div class="section-label">Plataformas</div>
+  <h2 class="section-title">Nuestras casas en Colombia</h2>
+  <p class="section-subtitle">Estas 4 casas forman el ecosistema principal para operar las señales del canal en Colombia.</p>
+
+  <div class="houses-grid">
+    <div class="house-card">
+      <div class="house-tag">Colombia</div>
+      <div class="house-name">Betplay</div>
+      <div class="house-desc">La mayor casa local. Amplia cobertura de ligas colombianas e internacionales con buena liquidez.</div>
+    </div>
+    <div class="house-card">
+      <div class="house-tag">Colombia</div>
+      <div class="house-name">Betano</div>
+      <div class="house-desc">Operador europeo con presencia local. Cuotas competitivas y mercados alternativos (corners, tarjetas, etc.).</div>
+    </div>
+    <div class="house-card">
+      <div class="house-tag">Colombia</div>
+      <div class="house-name">Stake</div>
+      <div class="house-desc">Plataforma global con amplia cobertura de deportes y cuotas altas en mercados populares.</div>
+    </div>
+    <div class="house-card">
+      <div class="house-tag">Colombia</div>
+      <div class="house-name">Rivalo</div>
+      <div class="house-desc">Casa sólida con buena variedad de mercados. Complementa el ecosistema para maximizar oportunidades.</div>
+    </div>
+  </div>
+
+  <div class="alert-box" style="margin-top:2rem">
+    <div class="alert-icon">🌎</div>
+    <p><strong>¿Estás en otro país?</strong> Si operas desde Ecuador, Perú u otro país de Latinoamérica, escríbenos directamente — configuramos tu ecosistema de casas de forma personalizada (Ecuabet, Olimpobet, y alternativas globales).</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HORARIO -->
+<section class="section" id="horario">
+  <div class="section-label">Operación</div>
+  <h2 class="section-title">Horario del bot</h2>
+  <p class="section-subtitle">Para garantizar la mejor calidad en las señales, el bot opera en los siguientes horarios.</p>
+
+  <div class="schedule-grid">
+    <div class="schedule-card">
+      <div class="schedule-day">Lunes a Viernes</div>
+      <div class="schedule-time">10:00 – 20:00</div>
+      <div class="schedule-range">10 horas de operación diaria</div>
+    </div>
+    <div class="schedule-card">
+      <div class="schedule-day">Sábados, Domingos y Festivos</div>
+      <div class="schedule-time">11:00 – 18:00</div>
+      <div class="schedule-range">7 horas de operación</div>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-icon">🔔</div>
+    <p>Mantén tus <strong>notificaciones activadas</strong> para no perder ninguna oportunidad durante la jornada. Las señales se envían en tiempo real — los primeros minutos son críticos para conseguir las cuotas publicadas.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ESTRATEGIAS -->
+<section class="section" id="estrategias">
+  <div class="section-label">Cuidado de cuentas</div>
+  <h2 class="section-title">Estrategias para no ser limitado</h2>
+  <p class="section-subtitle">Para que el negocio sea sostenible a largo plazo, es vital seguir estas reglas de oro.</p>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-content">
+        <h4>Redondea siempre los stakes</h4>
+        <p>Nunca apuestes la cifra exacta que da la calculadora (ej. $154.230). Usa siempre números redondos ($150.000 o $155.000). Los decimales exactos son la firma de un surebetter profesional.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-content">
+        <h4>Prioriza ligas principales</h4>
+        <p>Enfócate en Premier League, NBA, ATP y ligas de primer nivel. Ganar consistentemente en ligas desconocidas o mercados pequeños activa revisiones manuales en las casas.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-content">
+        <h4>Gestiona los retiros con calma</h4>
+        <p>No retires dinero inmediatamente después de ganar. Mantén el saldo en las casas y retira montos razonables una o dos veces al mes. Los movimientos constantes activan revisiones.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-content">
+        <h4>Ensúcia tu perfil cada 2 apuestas</h4>
+        <p>Después de 2 apuestas de surebet en la misma casa, realiza una combinada pequeña de menos de $1.000 o una apuesta simple a cuota baja en un evento popular. Esto ayuda a parecer un apostador casual.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-content">
+        <h4>Usa datos móviles y Chrome en incógnito</h4>
+        <p>Opera siempre con los datos de tu celular en lugar de WiFi para evitar compartir IP. <strong style="color:#e8eef6">Usa Chrome en modo incógnito siempre y borra el caché después de cada apuesta.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TERMINOLOGÍA -->
+<section class="section" id="terminologia">
+  <div class="section-label">Glosario</div>
+  <h2 class="section-title">Terminología del software</h2>
+  <p class="section-subtitle">Términos que verás en las señales del bot y su significado.</p>
+
+  <div class="terms-grid">
+    <div class="term-item"><div class="term-code">TU</div><div class="term-desc">Total Under / Menos de</div></div>
+    <div class="term-item"><div class="term-code">TO</div><div class="term-desc">Total Over / Más de</div></div>
+    <div class="term-item"><div class="term-code">AH</div><div class="term-desc">Handicap Asiático</div></div>
+    <div class="term-item"><div class="term-code">EH</div><div class="term-desc">Handicap Europeo</div></div>
+    <div class="term-item"><div class="term-code">AH 1(0)</div><div class="term-desc">Apuesta sin empate – local</div></div>
+    <div class="term-item"><div class="term-code">DNB</div><div class="term-desc">Draw No Bet – visita</div></div>
+    <div class="term-item"><div class="term-code">BTS</div><div class="term-desc">Both to Score – ambos marcan</div></div>
+    <div class="term-item"><div class="term-code">1SC</div><div class="term-desc">One Scoreless – nadie marca</div></div>
+    <div class="term-item"><div class="term-code">1H</div><div class="term-desc">1st Half – primer tiempo</div></div>
+    <div class="term-item"><div class="term-code">2H</div><div class="term-desc">2nd Half – segundo tiempo</div></div>
+    <div class="term-item"><div class="term-code">1S</div><div class="term-desc">1st Set – primer set</div></div>
+    <div class="term-item"><div class="term-code">2S</div><div class="term-desc">2nd Set – segundo set</div></div>
+    <div class="term-item"><div class="term-code">Cards</div><div class="term-desc">Tarjetas amarillas/rojas</div></div>
+    <div class="term-item"><div class="term-code">Corners</div><div class="term-desc">Saques de esquina</div></div>
+    <div class="term-item"><div class="term-code">SOG</div><div class="term-desc">Shots on Goal – tiros a puerta</div></div>
+    <div class="term-item"><div class="term-code">X Corn.</div><div class="term-desc">Empate en corners</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CALCULADORAS -->
+<section class="section" id="apps">
+  <div class="section-label">Herramientas</div>
+  <h2 class="section-title">Calculadoras recomendadas</h2>
+  <p class="section-subtitle">Usa estas apps para calcular los montos a apostar en cada cuota.</p>
+
+  <div class="apps-grid">
+    <div class="app-card">
+      <div class="app-platform">
+        <div class="app-icon">🍎</div>
+        iPhone / iOS
+      </div>
+      <h3>Calculadora Surebets iOS</h3>
+      <p>En <em>Total amount</em> ingresa tu capital total. En <em>Odds</em> introduces las cuotas. El campo <em>Stake</em> te dice cuánto apostar en cada una. Si <em>Winning</em> aparece en verde, es una surebet válida.</p>
+      <a href="https://apps.apple.com/app/id1667102550" class="app-link" target="_blank">Descargar en App Store ↗</a>
+    </div>
+    <div class="app-card">
+      <div class="app-platform">
+        <div class="app-icon">🤖</div>
+        Android
+      </div>
+      <h3>Calculadora Surebets Android</h3>
+      <p>En <em>Cuota</em> introduces las cuotas disponibles. En <em>Total apuesta</em> pones tu capital. Presiona <em>Calcular</em> — te dirá cuánto apostar en cada cuota. Si el beneficio aparece en verde, es surebet.</p>
+      <a href="https://play.google.com/store/apps/details?id=com.androidavanzado.prueba_surebet" class="app-link" target="_blank">Descargar en Google Play ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SureBets Colombia</div>
+  <p>Arbitraje deportivo · Operación matemática · Colombia y Latinoamérica</p>
+  <br>
+  <p style="font-size:0.75rem; color:#3a5070;">Esta guía es de uso educativo e informativo para los miembros del canal. Opera siempre con capital que puedas gestionar con responsabilidad.</p>
+</footer>
+
+</body>
+</html>
